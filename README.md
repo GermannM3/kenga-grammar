@@ -31,11 +31,14 @@ Updated for the current language surface used by `kenga-lang` examples and self-
 Known current limits of Kenga targets (not grammar limits):
 - the WebAssembly MVP backend (`kenga emit-wasm`, pure-Kenga emitter, no C) supports
   i64/f64/str (concat/eq/slice/index_of/starts_with/split/ord/to_str), functions/control flow,
-  homogeneous lists with for-in-list, Map and JSON runtime (map_new/set/get/has,
-  json_parse/json_encode/json_field/json_at/json_has/json_len/json_i64/json_f64/json_str)
-  in WASM, native lite and more-VM; one agent_json.kenga runs unchanged on all three;
-  nested lists, list params, dyn arithmetic without scalar operand, structs and GC are still future work;
-  more-VM JSON confirms \uXXXX only for printable ASCII + \n/\r/\t (\b/\f/non-ASCII -> ?);
+  homogeneous/nested/mixed lists with for-in-list, Map and JSON runtime
+  (map_new/set/get/has, json_parse/json_encode/json_field/json_at/json_has/json_len/
+  json_i64/json_f64/json_str/json_eq/json_set_at) in WASM, native lite and more-VM;
+  agent_json.kenga and json_tree.kenga run unchanged on all three with byte-identical output;
+  struct support in WASM/lite/more (WASM fields i64/f64/str/dyn/map, lite i64 only); portable
+  struct <-> JSON via helper functions; direct json_encode(struct) is not portable;
+  list params, direct nested dyn indexing, dyn arithmetic without scalar operand, enum/match
+  in WASM and GC remain future work; more-VM JSON confirms \uXXXX only for printable ASCII + \n/\r/\t;
 - native build (`kenga build`) still uses a C99 bootstrap host + C backend;
   `kenga emit-c` / `lower_kv` are the native C path.
 
