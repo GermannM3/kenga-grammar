@@ -4,7 +4,7 @@
 File type: `.kenga`  
 License: MIT
 
-This is the highlighting grammar for the [Kenga](https://github.com/GermannM3/kenga-lang) programming language. GitHub Linguist loads grammars from a dedicated repo (`script/add-grammar`), not from a compiler monorepo.
+This is the TextMate grammar for the [Kenga](https://github.com/GermannM3/kenga-lang) programming language. GitHub Linguist loads grammars from a dedicated repo (`script/add-grammar`), not from a compiler monorepo.
 
 ```
 script/add-grammar https://github.com/GermannM3/kenga-grammar
@@ -12,6 +12,47 @@ script/add-grammar https://github.com/GermannM3/kenga-grammar
 
 Editor highlighting already ships as VS Marketplace **Kenga Language 3.13.0**. That does not make github.com color `.kenga` files. Linguist will, after a language PR **and** a Linguist release.
 
-Do not open that language PR until GitHub code search shows enough in-the-wild `.kenga` (their bar: ?2000 public files in a year, not one author). The grammar URL is ready; the usage count is not.
+Do not open that language PR until GitHub code search shows enough in-the-wild `.kenga` (their bar: ~2000 public files in a year, not one author). The grammar URL is ready; the usage count is not.
 
-Language definition: `kenga-lang` `docs/SPEC.md`.
+## Grammar coverage (2026-12)
+
+Updated for the current language surface used by `kenga-lang` examples and self-host sources:
+
+- keywords: `fn let if else while for in step return break continue struct enum match import on true false`
+- operators: `+= -= *= /= => -> << >> == != <= >= && || ..` plus `& | ^ ~ + - * / % < > = ! ? :`
+- literals: decimal/float, `0x` hex, `0b` binary; double-quoted strings with escapes
+  and `${...}` interpolation highlight
+- types: `i64 f64 bool str list Tensor Memory void` and common integer widths
+- builtins: print/assert/io/tensors/autograd/Prophet/memory/quant + new
+  `qdot_i8_packed qdot_packed qdot_batch_packed pack_i8`,
+  `slice index_of starts_with split`, `map_*`, `json_*`, `append_file`, timers
+- `fn` definitions: function name + parameter/type scopes
+
+Known current limits of Kenga targets (not grammar limits):
+- the WebAssembly MVP backend (`kenga emit-wasm`, pure-Kenga emitter, no C) supports
+  i64/str/functions/control flow; f64/lists/structs are still future work;
+- native build (`kenga build`) still uses a C99 bootstrap host + C backend;
+  `kenga emit-c` / `lower_kv` are the native C path.
+
+Language definition: [kenga-lang docs/SPEC.md](https://github.com/GermannM3/kenga-lang/blob/main/docs/SPEC.md).
+Recent notes:
+- [docs/WASM.md](https://github.com/GermannM3/kenga-lang/blob/main/docs/WASM.md) — Kenga → WebAssembly without a C compiler
+- [docs/BENCH.md](https://github.com/GermannM3/kenga-lang/blob/main/docs/BENCH.md) — live/small NN benchmarks vs Python/NumPy/PyTorch/C (honest wins/losses)
+- [docs/LANGUAGE.md](https://github.com/GermannM3/kenga-lang/blob/main/docs/LANGUAGE.md) — language reference
+
+## Example
+
+```kenga
+fn fib(n: i64) -> i64 {
+    if n < 2 { return n; }
+    return fib(n - 1) + fib(n - 2);
+}
+
+fn main() -> i64 {
+    let xs: list = [1, 2, 3];
+    for i in 0..3 {
+        println("fib(${i}) = ${fib(i)}");
+    }
+    return 0;
+}
+```

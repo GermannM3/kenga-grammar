@@ -1,15 +1,31 @@
 {
   "name": "Kenga",
   "scopeName": "source.kenga",
-  "fileTypes": ["kenga"],
+  "fileTypes": [
+    "kenga"
+  ],
   "patterns": [
-    { "include": "#comments" },
-    { "include": "#strings" },
-    { "include": "#numbers" },
-    { "include": "#keywords" },
-    { "include": "#types" },
-    { "include": "#builtins" },
-    { "include": "#functions" }
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#types"
+    },
+    {
+      "include": "#builtins"
+    },
+    {
+      "include": "#functions"
+    }
   ],
   "repository": {
     "comments": {
@@ -33,11 +49,19 @@
         {
           "name": "constant.character.escape.kenga",
           "match": "\\\\."
+        },
+        {
+          "name": "variable.other.interpolation.kenga",
+          "match": "\\$\\{[^}]*\\}"
         }
       ]
     },
     "numbers": {
       "patterns": [
+        {
+          "name": "constant.numeric.binary.kenga",
+          "match": "\\b0[bB][01]+\\b"
+        },
         {
           "name": "constant.numeric.hex.kenga",
           "match": "\\b0[xX][0-9A-Fa-f]+\\b"
@@ -56,33 +80,41 @@
       "patterns": [
         {
           "name": "keyword.control.kenga",
-          "match": "\\b(fn|let|if|else|while|for|in|return|break|continue|struct|import|on|true|false)\\b"
+          "match": "\\b(fn|let|if|else|while|for|in|step|return|break|continue|struct|enum|match|import|on|true|false)\\b"
         },
         {
           "name": "keyword.operator.kenga",
-          "match": "(\\->|<<|>>|==|!=|<=|>=|&&|\\|\\||\\.\\.|[&|^~+\\-*/%<>=!])"
+          "match": "(\\+=|-=|\\*=|/=|=>|->|<<|>>|==|!=|<=|>=|&&|\\|\\||\\.\\.|[&|^~+\\-*/%<>=!?:])"
         }
       ]
     },
     "types": {
       "name": "entity.name.type.kenga",
-      "match": "\\b(i64|f64|bool|str|list|Tensor|Memory|void)\\b"
+      "match": "\\b(i64|f64|bool|str|list|Tensor|Memory|void|u8|u16|u32|u64|i8|i16|i32)\\b"
     },
     "builtins": {
       "name": "support.function.builtin.kenga",
-      "match": "\\b(print|println|len|push|assert|typeof|tensor|t_fill|t_get|t_set|t_shape|t_add|t_sub|t_mul|t_scale|t_sum|t_matmul|t_from|t_reshape|t_transpose|t_dot|t_mean|t_softmax|t_exp|t_log|t_mse|t_sgd_step|t_patch_mean|t_linear_grad|load_ppm|load_wav|read_file|write_file|save_tensor|load_tensor|ag_clear|ag_param|ag_const|ag_add|ag_matmul|ag_relu|ag_softmax|ag_neg|ag_sum|ag_mul|ag_log|ag_mse|ag_backward|ag_step|sweep|sleep_ms|now_ms|listen|emit|pump|pending|argc|arg|file_exists|read_line|memory|memory_config|remember|remember_next|surprise|foresee|predict|learn|unroll|foresee_n|consolidate|recall|mem_stats|round|ord|to_str|input|save_mind|load_mind)\\b"
+      "match": "\\b(print|println|len|push|assert|typeof|tensor|t_fill|t_get|t_set|t_shape|t_add|t_sub|t_mul|t_scale|t_sum|t_matmul|t_from|t_reshape|t_transpose|t_dot|t_mean|t_softmax|t_exp|t_log|t_mse|t_sgd_step|t_patch_mean|t_linear_grad|load_ppm|load_wav|read_file|write_file|save_tensor|load_tensor|ag_clear|ag_param|ag_const|ag_add|ag_matmul|ag_relu|ag_softmax|ag_neg|ag_sum|ag_mul|ag_log|ag_mse|ag_backward|ag_step|sweep|sleep_ms|now_ms|listen|emit|pump|pending|argc|arg|file_exists|read_line|memory|memory_config|remember|remember_next|surprise|foresee|predict|learn|unroll|foresee_n|consolidate|recall|mem_stats|round|ord|to_str|input|save_mind|load_min|qdot_i8|qdot_i8_packed|qdot_packed|qdot_batch|qdot_batch_packed|pack_i8|quantize|dequantize|slice|index_of|starts_with|split|getenv|http_request|json_get|json_escape|url_encode|html_text|map_new|map_get|map_set|map_has|json_set|append_file|after_ms|flush_due|timer_n|save_mind|load_mind|memory_config|remember_next|surprise|foresee|foresee_n|consolidate|recall|mem_stats)\\b"
     },
     "functions": {
       "name": "meta.function.kenga",
       "begin": "\\b(fn)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*\\(",
       "beginCaptures": {
-        "1": { "name": "keyword.control.kenga" },
-        "2": { "name": "entity.name.function.kenga" }
+        "1": {
+          "name": "keyword.control.kenga"
+        },
+        "2": {
+          "name": "entity.name.function.kenga"
+        }
       },
       "end": "\\)",
       "patterns": [
-        { "include": "#types" },
-        { "include": "#keywords" }
+        {
+          "include": "#types"
+        },
+        {
+          "include": "#keywords"
+        }
       ]
     }
   }
