@@ -30,7 +30,8 @@ Updated for the current language surface used by `kenga-lang` examples and self-
 
 Known current limits of Kenga targets (not grammar limits):
 - the WebAssembly MVP backend (`kenga emit-wasm`, pure-Kenga emitter, no C) supports
-  i64/f64/str/functions/control flow and homogeneous lists; nested lists/structs/GC are still future work;
+  i64/f64/str (concat/eq/slice/index_of/starts_with/split/ord/to_str), functions/control flow,
+  homogeneous lists with for-in-list; nested lists, list params, to_str(f64), structs and GC are still future work;
 - native build (`kenga build`) still uses a C99 bootstrap host + C backend;
   `kenga emit-c` / `lower_kv` are the native C path.
 
