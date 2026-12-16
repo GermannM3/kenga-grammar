@@ -34,7 +34,7 @@ Known current limits of Kenga targets (not grammar limits):
   homogeneous/nested/mixed lists with for-in-list, Map and JSON runtime
   (map_new/set/get/has, json_parse/json_encode/json_field/json_at/json_has/json_len/
   json_i64/json_f64/json_str/json_eq/json_set_at) in WASM, native lite and more-VM;
-  agent_json.kenga and json_tree.kenga run unchanged on all three with byte-identical output;
+  agent_json.kenga, json_tree.kenga and agent_runtime.kenga run unchanged on all three with byte-identical output; Stage 3 agent_runtime adds versioned memory, state machine, tool runtime, local Neural Core (neural.score) and host capability interface;
   struct support in WASM/lite/more (WASM fields i64/f64/str/dyn/map, lite i64 only); portable
   struct <-> JSON via helper functions; direct json_encode(struct) is not portable;
   list params, direct nested dyn indexing, dyn arithmetic without scalar operand, enum/match
@@ -45,6 +45,7 @@ Known current limits of Kenga targets (not grammar limits):
 Language definition: [kenga-lang docs/SPEC.md](https://github.com/GermannM3/kenga-lang/blob/main/docs/SPEC.md).
 Recent notes:
 - [docs/WASM.md](https://github.com/GermannM3/kenga-lang/blob/main/docs/WASM.md) — Kenga → WebAssembly without a C compiler
+- [docs/AGENT_RUNTIME.md](https://github.com/GermannM3/kenga-lang/blob/main/docs/AGENT_RUNTIME.md) — Kenga Agent Runtime (Stage 3)
 - [docs/BENCH.md](https://github.com/GermannM3/kenga-lang/blob/main/docs/BENCH.md) — live/small NN benchmarks vs Python/NumPy/PyTorch/C (honest wins/losses)
 - [docs/LANGUAGE.md](https://github.com/GermannM3/kenga-lang/blob/main/docs/LANGUAGE.md) — language reference
 
