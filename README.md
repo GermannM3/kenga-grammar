@@ -34,7 +34,7 @@ Known current limits of Kenga targets (not grammar limits):
   homogeneous/nested/mixed lists with for-in-list, Map and JSON runtime
   (map_new/set/get/has, json_parse/json_encode/json_field/json_at/json_has/json_len/
   json_i64/json_f64/json_str/json_eq/json_set_at) in WASM, native lite and more-VM;
-  agent_json.kenga, json_tree.kenga, agent_runtime.kenga, living_agent.kenga and living_agent_smoke.kenga run unchanged on all three with byte-identical output; Stage 3 agent_runtime adds versioned memory, state machine, tool runtime, local Neural Core (neural.score) and host capability interface; Stage 4 living_agent adds a fully local fixed-point i64 MLP living experiment (5 seeds x 4 controls, replay, plateau/growth with rollback, checksummed versioned JSON snapshot); living_prophet_bridge.kenga uses Prophet Memory builtins on lite/more only;
+  agent_json.kenga, json_tree.kenga, agent_runtime.kenga, living_agent.kenga, living_agent_smoke.kenga, living_agent_v2.kenga and living_agent_v2_smoke.kenga run unchanged on all three with identical canonical JSON output (raw bytes may differ only by CRLF/LF); Stage 3 agent_runtime adds versioned memory, state machine, tool runtime, local Neural Core (neural.score) and host capability interface; Stage 4 living_agent adds a fully local fixed-point i64 MLP living experiment (5 seeds x 4 controls, replay, plateau/growth with rollback, checksummed versioned JSON snapshot); Stage 4.1 living_agent_v2 preserves Stage 4 separately and fixes methodology with A_guard acceptance vs closed A_test, fresh seeds 201-205, and explicit raw/normalized/canonical byte reporting; living_prophet_bridge.kenga uses Prophet Memory builtins on lite/more only;
   struct support in WASM/lite/more (WASM fields i64/f64/str/dyn/map, lite i64 only); portable
   struct <-> JSON via helper functions; direct json_encode(struct) is not portable;
   list params, direct nested dyn indexing, dyn arithmetic without scalar operand, enum/match
@@ -46,7 +46,8 @@ Language definition: [kenga-lang docs/SPEC.md](https://github.com/GermannM3/keng
 Recent notes:
 - [docs/WASM.md](https://github.com/GermannM3/kenga-lang/blob/main/docs/WASM.md) — Kenga → WebAssembly without a C compiler
 - [docs/AGENT_RUNTIME.md](https://github.com/GermannM3/kenga-lang/blob/main/docs/AGENT_RUNTIME.md) — Kenga Agent Runtime (Stage 3)
-- [docs/LIVING_AGENT.md](https://github.com/GermannM3/kenga-lang/blob/main/docs/LIVING_AGENT.md) — Kenga Living Intelligence (Stage 4, fixed-point i64 MLP, replay, adaptive growth, versioned snapshot, Prophet bridge, host benchmark)
+- [docs/LIVING_AGENT.md](https://github.com/GermannM3/kenga-lang/blob/main/docs/LIVING_AGENT.md) — Kenga Living Intelligence (Stage 4, historical fixed-point i64 MLP, replay, adaptive growth, versioned snapshot, Prophet bridge, host benchmark)
+- [docs/LIVING_AGENT_V2.md](https://github.com/GermannM3/kenga-lang/blob/main/docs/LIVING_AGENT_V2.md) — Stage 4.1 methodology correction (A_guard acceptance vs closed A_test, seeds 201-205, raw/normalized/canonical bytes)
 - [docs/BENCH.md](https://github.com/GermannM3/kenga-lang/blob/main/docs/BENCH.md) — live/small NN benchmarks vs Python/NumPy/PyTorch/C (honest wins/losses)
 - [docs/LANGUAGE.md](https://github.com/GermannM3/kenga-lang/blob/main/docs/LANGUAGE.md) — language reference
 
