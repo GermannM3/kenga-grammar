@@ -53,6 +53,7 @@ Recent notes:
 - [docs/GENERAL_AGENT_V3.md](https://github.com/GermannM3/kenga-lang/blob/main/docs/GENERAL_AGENT_V3.md) — Stage 5.6 Experience Intelligence (Memory Value, Experience Selection, Capacity Efficiency; honest negative results for small model with memory; four-field parity; separate hardware)
 - [docs/EXPERIENCE_INTELLIGENCE_PROTOCOL.md](https://github.com/GermannM3/kenga-lang/blob/main/docs/EXPERIENCE_INTELLIGENCE_PROTOCOL.md) — Stage 5.6 pre-code protocol
 - [docs/KENGA_LANGUAGE_MODEL_M0_M1_PROTOCOL.md](https://github.com/GermannM3/kenga-lang/blob/main/docs/KENGA_LANGUAGE_MODEL_M0_M1_PROTOCOL.md) — Native Model M0/M1 protocol (Kenga-native, CPU-first, own tokenizer/corpus, 1-5M params)
+- [Kenga Native Model M1 PoC](https://github.com/GermannM3/kenga-lang/blob/lm-poc-m0-m1/docs/KENGA_LM_POC_M1.md) (branch `lm-poc-m0-m1`, separate from Stage 5.6: own byte/char tokenizer, sparse hashed-context softmax LM, 2.1M capacity / 23k active params, own MIT corpus manifest, lite CPU training + lite/more checkpoint inference; honest tiny-budget results, no external ML frameworks)
 - [docs/KENGA_LANGUAGE_MODEL.md](https://github.com/GermannM3/kenga-lang/blob/main/docs/KENGA_LANGUAGE_MODEL.md) — design-only Kenga Language Model plan (design-only; no code yet)
 - [docs/BENCH.md](https://github.com/GermannM3/kenga-lang/blob/main/docs/BENCH.md) — live/small NN benchmarks vs Python/NumPy/PyTorch/C (honest wins/losses)
 - [docs/LANGUAGE.md](https://github.com/GermannM3/kenga-lang/blob/main/docs/LANGUAGE.md) — language reference
